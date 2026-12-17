@@ -10,7 +10,7 @@ When a reverse proxy such as nginx or Caddy runs on the same machine as the appl
 - **File permissions decide who connects.** Only users the socket's permissions allow can reach the application. Nothing on the network can, even by mistake.
 - **Less overhead.** A socket skips the TCP stack.
 
-Laravel for Go v0.3.0 serves on TCP only. This package adds the socket without changing how the framework serves.
+Laravel for Go v0.4.0 serves on TCP only. This package adds the socket without changing how the framework serves.
 
 ## Install
 
@@ -61,7 +61,7 @@ Server running at `http://127.0.0.1:52817`. Press Ctrl+C to stop.
 
 ## How it works
 
-Laravel for Go v0.3.0 listens on TCP only, and what makes its server correct, such as ticks, `SERVER_MAX_CONNECTIONS` and the graceful shutdown that gives requests `SERVER_SHUTDOWN_TIMEOUT` to finish, isn't exported. Rather than serve the application itself and lose those, the package:
+Laravel for Go v0.4.0 listens on TCP only, and what makes its server correct, such as ticks, `SERVER_MAX_CONNECTIONS` and the graceful shutdown that gives requests `SERVER_SHUTDOWN_TIMEOUT` to finish, isn't exported. Rather than serve the application itself and lose those, the package:
 
 1. Picks a free port on `127.0.0.1` and points the framework's server at it through `Options.Configure`.
 2. Listens on `SERVER_SOCKET` and copies each connection to that port and back, byte for byte, so streaming responses, uploads and keep-alive work as they do over TCP.
@@ -190,7 +190,7 @@ Unix-like systems only: Linux, macOS and the BSDs. The package builds everywhere
 
 ## Versions
 
-The minor version follows the Laravel for Go minor it supports: v0.3 is for go.laravel.com v0.3.
+The minor version follows the Laravel for Go minor it supports: v0.4 is for go.laravel.com v0.4.
 
 The variables are named `SERVER_SOCKET` and `SERVER_SOCKET_MODE`, the names Laravel for Go uses for its own socket support in development. Once the framework version you use serves on a socket itself, replace `unixsocket.Run` with `laravel.Run` and keep your configuration.
 
